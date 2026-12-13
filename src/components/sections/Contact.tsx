@@ -34,13 +34,13 @@ export default function Contact() {
     email: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
+ const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormState({ name: "", email: "", message: "" });
-    setTimeout(() => setSubmitted(false), 4000);
+    const subject = encodeURIComponent(`Portfolio message from ${formState.name}`);
+    const body = encodeURIComponent(
+      `${formState.message}\n\nFrom: ${formState.name} (${formState.email})`
+    );
+    window.location.href = `mailto:mhmdataa3@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -168,9 +168,10 @@ export default function Contact() {
               type="submit"
               className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-secondary text-white text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              <Send size={16} />
-              {submitted ? "Message Sent!" : "Send Message"}
-            </button>
+            <p className="text-[11px] text-text-muted text-center pt-1">
+              This opens your email app with the message ready to send. If
+              nothing opens, email mhmdataa3@gmail.com directly.
+            </p>
           </motion.form>
         </div>
       </div>
