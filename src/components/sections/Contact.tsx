@@ -168,6 +168,9 @@ export default function Contact() {
               type="submit"
               className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-secondary text-white text-sm font-medium hover:opacity-90 transition-opacity"
             >
+              <Send size={16} />
+              Send Message
+            </button>
             <p className="text-[11px] text-text-muted text-center pt-1">
               This opens your email app with the message ready to send. If
               nothing opens, email mhmdataa3@gmail.com directly.
